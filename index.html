@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soirée Rencontres · Brest · 27 mars 2026 · Les Cœurs Solitaires</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0D0D0F;
+  --sand: #F5EFE6;
+  --sand2: #EDE5D8;
+  --gold: #C9963A;
+  --gold2: #E8B86D;
+  --rust: #B5451B;
+  --teal: #2A7C7C;
+  --cream: #FBF7F2;
+  --muted: #8A7E72;
+  --white: #FFFFFF;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--ink);
+  color: var(--sand);
+  overflow-x: hidden;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 2rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Globe animé en fond */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(201,150,58,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 60%, rgba(42,124,124,0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 20%, rgba(181,69,27,0.08) 0%, transparent 40%);
+}
+
+/* Lignes de méridiens/parallèles */
+.globe-lines {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(201,150,58,0.8) 80px),
+    repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(201,150,58,0.8) 80px);
+}
+
+/* Tampons flottants */
+.stamp {
+  position: absolute;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  opacity: 0;
+  animation: stampFloat 12s ease-in-out infinite;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+}
+.stamp:nth-child(1)  { top:8%;  left:5%;  animation-delay:0s;   animation-duration:14s; }
+.stamp:nth-child(2)  { top:15%; right:8%; animation-delay:2s;   animation-duration:11s; }
+.stamp:nth-child(3)  { top:35%; left:3%;  animation-delay:4s;   animation-duration:13s; }
+.stamp:nth-child(4)  { top:60%; right:4%; animation-delay:1s;   animation-duration:15s; }
+.stamp:nth-child(5)  { top:75%; left:8%;  animation-delay:6s;   animation-duration:10s; }
+.stamp:nth-child(6)  { top:85%; right:12%;animation-delay:3s;   animation-duration:12s; }
+.stamp:nth-child(7)  { top:45%; right:2%; animation-delay:7s;   animation-duration:16s; }
+.stamp:nth-child(8)  { top:25%; left:10%; animation-delay:5s;   animation-duration:9s;  }
+
+@keyframes stampFloat {
+  0%   { opacity:0; transform: translateY(20px) rotate(-5deg) scale(0.8); }
+  15%  { opacity:0.6; }
+  50%  { opacity:0.4; transform: translateY(-10px) rotate(3deg) scale(1); }
+  85%  { opacity:0.5; }
+  100% { opacity:0; transform: translateY(-30px) rotate(-3deg) scale(0.9); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+
+.hero-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  animation: fadeUp 0.8s ease forwards;
+  opacity: 0;
+  animation-delay: 0.2s;
+}
+
+.hero-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-weight: 300;
+  line-height: 0.95;
+  margin-bottom: 0.5rem;
+  animation: fadeUp 0.8s ease forwards;
+  opacity: 0;
+  animation-delay: 0.4s;
+}
+
+.hero-headline em {
+  font-style: italic;
+  color: var(--gold2);
+  display: block;
+}
+
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  color: rgba(245,239,230,0.65);
+  margin: 1.2rem 0 2rem;
+  line-height: 1.5;
+  animation: fadeUp 0.8s ease forwards;
+  opacity: 0;
+  animation-delay: 0.6s;
+}
+
+.hero-date-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(201,150,58,0.15);
+  border: 1px solid rgba(201,150,58,0.4);
+  border-radius: 50px;
+  padding: 0.6rem 1.4rem;
+  font-size: 0.82rem;
+  color: var(--gold2);
+  letter-spacing: 0.05em;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.8s ease forwards;
+  opacity: 0;
+  animation-delay: 0.7s;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 1rem 2.4rem;
+  border-radius: 4px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.25s;
+  animation: fadeUp 0.8s ease forwards;
+  opacity: 0;
+  animation-delay: 0.9s;
+  box-shadow: 0 8px 32px rgba(201,150,58,0.3);
+}
+.hero-cta:hover {
+  background: var(--gold2);
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px rgba(201,150,58,0.4);
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(245,239,230,0.3);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  animation: fadeUp 1s ease forwards;
+  opacity: 0;
+  animation-delay: 1.4s;
+}
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(201,150,58,0.6), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse { 0%,100%{opacity:0.3;height:40px} 50%{opacity:1;height:55px} }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(24px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* ── DESTINATIONS ── */
+.destinations {
+  background: var(--ink);
+  padding: 5rem 2rem;
+  text-align: center;
+}
+
+.section-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  color: var(--sand);
+}
+.section-title em { font-style: italic; color: var(--gold2); }
+
+.section-desc {
+  font-size: 0.9rem;
+  color: var(--muted);
+  max-width: 500px;
+  margin: 0 auto 3rem;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+.dest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1px;
+  max-width: 900px;
+  margin: 0 auto;
+  border: 1px solid rgba(201,150,58,0.15);
+}
+
+.dest-card {
+  background: rgba(255,255,255,0.02);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border: 1px solid rgba(201,150,58,0.08);
+  transition: all 0.3s;
+  cursor: default;
+}
+.dest-card:hover {
+  background: rgba(201,150,58,0.07);
+  border-color: rgba(201,150,58,0.25);
+}
+.dest-flag { font-size: 2.2rem; margin-bottom: 0.8rem; display: block; }
+.dest-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  color: var(--sand);
+  margin-bottom: 0.3rem;
+}
+.dest-mood {
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  font-style: italic;
+}
+
+/* ── CONCEPT ── */
+.concept {
+  background: #111014;
+  padding: 5rem 2rem;
+}
+
+.concept-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.concept-text .section-label { text-align: left; }
+.concept-text .section-title { text-align: left; font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.concept-text .section-desc { text-align: left; margin-left: 0; }
+
+.concept-steps { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.step {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+}
+.step-num {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(201,150,58,0.4);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.step-body {}
+.step-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--sand);
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.02em;
+}
+.step-desc {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ── TEST TEASER ── */
+.test-section {
+  background: linear-gradient(135deg, #1A1008, #0D0D0F);
+  padding: 5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.test-section::before {
+  content: '♡';
+  position: absolute;
+  font-size: 28rem;
+  opacity: 0.025;
+  right: -6rem;
+  top: -6rem;
+  color: var(--gold);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.test-card {
+  max-width: 560px;
+  margin: 0 auto;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(201,150,58,0.2);
+  border-radius: 4px;
+  padding: 3rem 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.test-icon { font-size: 2.5rem; margin-bottom: 1.2rem; }
+
+.test-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 300;
+  color: var(--sand);
+  margin-bottom: 0.8rem;
+  line-height: 1.2;
+}
+.test-title em { font-style: italic; color: var(--gold2); }
+
+.test-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.85;
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+.test-features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-bottom: 2rem;
+  text-align: left;
+}
+.test-feature {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.82rem;
+  color: rgba(245,239,230,0.7);
+}
+.test-feature-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.test-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 0.9rem 2rem;
+  border-radius: 4px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  margin-bottom: 0.8rem;
+  width: 100%;
+  justify-content: center;
+}
+.test-cta:hover { background: var(--gold); color: var(--ink); }
+.test-cta.primary {
+  background: var(--gold);
+  color: var(--ink);
+}
+.test-cta.primary:hover { background: var(--gold2); }
+
+/* ── INFOS PRATIQUES ── */
+.infos {
+  background: #0A0A0C;
+  padding: 5rem 2rem;
+}
+
+.infos-inner {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.infos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin: 2.5rem 0;
+  border: 1px solid rgba(201,150,58,0.12);
+}
+.info-block {
+  padding: 1.8rem;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(201,150,58,0.06);
+}
+.info-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+.info-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  color: var(--sand);
+  line-height: 1.4;
+}
+.info-detail { font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; font-weight: 300; }
+
+.infos-note {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.8;
+  text-align: center;
+  padding: 1.5rem;
+  border: 1px dashed rgba(201,150,58,0.2);
+  border-radius: 4px;
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+}
+
+/* ── CTA FINAL ── */
+.cta-final {
+  background: var(--gold);
+  padding: 5rem 2rem;
+  text-align: center;
+}
+
+.cta-final-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.15;
+  margin-bottom: 0.8rem;
+}
+.cta-final-sub {
+  font-size: 0.9rem;
+  color: rgba(13,13,15,0.65);
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+.btn-final {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--ink);
+  color: var(--gold2);
+  padding: 1.1rem 2.8rem;
+  border-radius: 4px;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.2s;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+.btn-final:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(0,0,0,0.4); }
+
+/* ── FOOTER ── */
+footer {
+  background: #070708;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  border-top: 1px solid rgba(201,150,58,0.1);
+}
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  color: var(--sand);
+  margin-bottom: 0.5rem;
+}
+.footer-brand em { color: var(--gold); font-style: italic; }
+.footer-info { font-size: 0.72rem; color: var(--muted); line-height: 2; }
+.footer-info a { color: var(--gold); text-decoration: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .concept-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .infos-grid { grid-template-columns: 1fr; }
+  .dest-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="globe-lines"></div>
+
+  <!-- Tampons flottants -->
+  <span class="stamp">🇧🇷</span>
+  <span class="stamp">🇮🇸</span>
+  <span class="stamp">🇯🇵</span>
+  <span class="stamp">✈️</span>
+  <span class="stamp">🇲🇦</span>
+  <span class="stamp">🇮🇹</span>
+  <span class="stamp">🧳</span>
+  <span class="stamp">🌍</span>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Les Cœurs Solitaires · Brest · 27 mars 2026</div>
+
+    <h1 class="hero-headline">
+      Tour du<br><em>Monde</em>
+    </h1>
+
+    <p class="hero-sub">
+      Une soirée rencontres qui vous emmène<br>
+      au Brésil, en Islande, au Japon…<br>
+      sans quitter Brest.
+    </p>
+
+    <div class="hero-date-chip">
+      🗓 Jeudi 27 mars 2026 &nbsp;·&nbsp; Brest &nbsp;·&nbsp; 40–60 ans
+    </div>
+
+    <a href="https://ypl.me/PKY" target="_blank" class="hero-cta">
+      ✈️ Réserver ma place
+    </a>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Découvrir
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="destinations">
+  <div class="section-label">Le programme de la soirée</div>
+  <h2 class="section-title">Passeports. Tampons.<br><em>Rencontres.</em></h2>
+  <p class="section-desc">
+    Ce soir-là, chaque espace du lounge devient une escale.<br>
+    Des ambiances, des décors, des conversations — et des rencontres préparées avec soin.
+  </p>
+
+  <div class="dest-grid">
+    <div class="dest-card">
+      <span class="dest-flag">🇧🇷</span>
+      <div class="dest-name">Brésil</div>
+      <div class="dest-mood">Chaleur, rythme, élan</div>
+    </div>
+    <div class="dest-card">
+      <span class="dest-flag">🇮🇸</span>
+      <div class="dest-name">Islande</div>
+      <div class="dest-mood">Profondeur, silence, lumière</div>
+    </div>
+    <div class="dest-card">
+      <span class="dest-flag">🇯🇵</span>
+      <div class="dest-name">Japon</div>
+      <div class="dest-mood">Précision, douceur, élégance</div>
+    </div>
+    <div class="dest-card">
+      <span class="dest-flag">🇲🇦</span>
+      <div class="dest-name">Maroc</div>
+      <div class="dest-mood">Sensorialité, chaleur humaine</div>
+    </div>
+    <div class="dest-card">
+      <span class="dest-flag">🌍</span>
+      <div class="dest-name">Et d'autres…</div>
+      <div class="dest-mood">Surprises à découvrir</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCEPT -->
+<section class="concept">
+  <div class="concept-inner">
+    <div class="concept-text">
+      <div class="section-label">Comment ça marche</div>
+      <h2 class="section-title">Une soirée<br><em>préparée</em><br>pour vous.</h2>
+      <p class="section-desc">
+        Pas de hasard. Pas d'algorithme froid.<br>
+        Lili orchestre chaque rencontre selon qui vous êtes vraiment.
+      </p>
+    </div>
+
+    <div class="concept-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">Vous complétez le test</div>
+          <div class="step-desc">Un questionnaire de personnalité et compatibilité — vos valeurs, votre façon d'aimer, ce qui vous rend unique. 10 à 15 minutes, répondez instinctivement.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Lili prépare les rencontres</div>
+          <div class="step-desc">Chaque participant est placé selon ses vraies affinités. Pas un coup de dés — une intention.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">La liste secrète</div>
+          <div class="step-desc">Quelques jours avant la soirée, vous découvrez les participants. L'anticipation fait partie du voyage.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-title">La soirée</div>
+          <div class="step-desc">Vous arrivez prêt·e. Les escales vous guident, les rencontres ont du sens. Peut-être le début d'une belle histoire.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEST TEASER -->
+<section class="test-section">
+  <div class="test-card">
+    <div class="test-icon">🧭</div>
+    <h2 class="test-title">Votre test de<br><em>compatibilité</em></h2>
+    <p class="test-desc">
+      Avant la soirée, prenez 10 à 15 minutes pour compléter ce questionnaire pensé avec soin. Vos réponses permettront à Lili de créer des connexions réfléchies entre participants — des affinités qui ont une chance de devenir quelque chose de vrai.
+    </p>
+    <div class="test-features">
+      <div class="test-feature">
+        <div class="test-feature-dot"></div>
+        Vos valeurs et votre rapport à l'amour
+      </div>
+      <div class="test-feature">
+        <div class="test-feature-dot"></div>
+        Ce que vous cherchez vraiment
+      </div>
+      <div class="test-feature">
+        <div class="test-feature-dot"></div>
+        Vos loisirs, passions, façon de vivre
+      </div>
+      <div class="test-feature">
+        <div class="test-feature-dot"></div>
+        Votre profil amoureux révélé à la fin
+      </div>
+    </div>
+    <a href="https://lilikarantez.github.io/profil-amoureux-brest/" target="_blank" class="test-cta primary">
+      🧭 Compléter mon test de compatibilité
+    </a>
+    <a href="https://ypl.me/PKY" target="_blank" class="test-cta">
+      ✈️ Réserver ma place directement
+    </a>
+  </div>
+</section>
+
+<!-- INFOS PRATIQUES -->
+<section class="infos">
+  <div class="infos-inner">
+    <div class="section-label" style="text-align:center">Infos pratiques</div>
+    <h2 class="section-title" style="text-align:center;font-size:clamp(1.8rem,4vw,2.8rem)">Tout ce qu'il<br><em>faut savoir</em></h2>
+
+    <div class="infos-grid">
+      <div class="info-block">
+        <div class="info-label">Date</div>
+        <div class="info-value">Jeudi 27 mars 2026</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Ville</div>
+        <div class="info-value">Brest</div>
+        <div class="info-detail">Lounge bar — adresse communiquée à l'inscription</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Public</div>
+        <div class="info-value">40–50 ans &amp; 50–60 ans</div>
+        <div class="info-detail">Soirée mixte, base hétérosexuelle</div>
+      </div>
+      <div class="info-block">
+        <div class="info-label">Format</div>
+        <div class="info-value">Soirée rencontres</div>
+        <div class="info-detail">Ambiances voyage · Rencontres préparées</div>
+      </div>
+    </div>
+
+    <div class="infos-note">
+      « Répondez instinctivement — pas comme vous voudriez être, mais comme vous êtes vraiment.<br>
+      Cette soirée sera exceptionnelle. »<br><br>
+      <span style="color:var(--gold);font-size:0.85rem;">Lili Karantez 🤍</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <h2 class="cta-final-title">Prêt·e pour<br>le voyage ?</h2>
+  <p class="cta-final-sub">Les places sont limitées · Soirée réservée aux 40–60 ans</p>
+  <a href="https://ypl.me/PKY" target="_blank" class="btn-final">
+    ✈️ Réserver ma place — Brest 27 mars
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Les <em>Cœurs</em> Solitaires</div>
+  <div class="footer-info">
+    Lili Karantez · Auteure · Éditrice · Créatrice d'expériences relationnelles<br>
+    📍 Centre des Affaires Lorient La Base · 56100 Lorient<br>
+    ✉️ <a href="mailto:lilikarantez@gmail.com">lilikarantez@gmail.com</a>
+    &nbsp;·&nbsp;
+    <a href="https://ypl.me/PUR" target="_blank">Salon Vannes 06/06/2026</a>
+  </div>
+</footer>
+
+</body>
+</html>
